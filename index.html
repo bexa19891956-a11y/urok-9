@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АВТОРУСЬ TANK — Официальный дилер</title>
+<link href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7BJnfPlA2yOm9y8ptyBG5XXMJFDAIGLxUxg&s" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --orange:#F5860A;
+  --orange-hover:#e07809;
+  --bg:#1a1a1a;
+  --bg2:#222222;
+  --bg3:#2a2a2a;
+  --bg4:#333333;
+  --text:#ffffff;
+  --text-muted:rgba(255,255,255,0.55);
+  --border:rgba(255,255,255,0.1);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* ── TOPBAR ── */
+.topbar{background:#111;padding:8px 32px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--text-muted);}
+.topbar-addr{display:flex;align-items:center;gap:6px;}
+.topbar-right{display:flex;align-items:center;gap:24px;}
+.topbar-right a{color:var(--text-muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .2s;}
+.topbar-right a:hover{color:var(--orange);}
+
+/* ── HEADER ── */
+header{background:#111;padding:0 32px;height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;}
+.header-left{display:flex;align-items:center;gap:16px;}
+.logo-box{width:46px;height:46px;border:2px solid var(--text);display:flex;align-items:center;justify-content:center;}
+.logo-t{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;line-height:1;}
+.brand-name{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;letter-spacing:.05em;}
+.brand-divider{width:1px;height:28px;background:rgba(255,255,255,0.25);margin:0 14px;}
+.brand-sub{font-size:13px;color:var(--text-muted);}
+.header-center{display:flex;align-items:center;gap:6px;}
+.header-phone{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;color:var(--text);}
+.online-dot{width:8px;height:8px;background:#4caf50;border-radius:50%;display:inline-block;margin-right:6px;}
+.online-text{font-size:11px;color:#4caf50;}
+.btn-orange{background:var(--orange);color:#fff;border:none;padding:11px 22px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border-radius:3px;text-decoration:none;transition:background .2s,transform .15s;}
+.btn-orange:hover{background:var(--orange-hover);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);padding:11px 22px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border-radius:3px;text-decoration:none;transition:all .2s;}
+.btn-outline:hover{border-color:var(--orange);color:var(--orange);}
+
+/* ── HERO ── */
+.hero{position:relative;height:520px;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7BJnfPlA2yOm9y8ptyBG5XXMJFDAIGLxUxg&s') center/cover no-repeat;filter:brightness(0.35);}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.1) 60%,transparent 100%);}
+.hero-cars{position:absolute;right:0;bottom:0;height:90%;width:65%;object-fit:cover;object-position:center bottom;}
+.hero-content{position:relative;z-index:2;padding:0 80px;height:100%;display:flex;flex-direction:column;justify-content:center;}
+.hero-sub{font-size:16px;color:rgba(255,255,255,.7);margin-bottom:10px;font-weight:300;}
+.hero-title{font-family:'Oswald',sans-serif;font-size:72px;font-weight:700;letter-spacing:.04em;line-height:1;margin-bottom:14px;}
+.hero-remain{font-size:16px;color:rgba(255,255,255,.75);margin-bottom:36px;}
+.hero-remain span{color:var(--orange);font-weight:600;}
+.badge-tag{display:inline-block;background:var(--orange);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:2px;text-transform:uppercase;letter-spacing:.06em;transform:rotate(-3deg);position:absolute;top:20px;right:100px;}
+
+/* ── TIMER ── */
+.timer-bar{background:var(--bg2);padding:18px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.timer-label{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;letter-spacing:.05em;color:#fff;line-height:1.3;}
+.timer-units{display:flex;align-items:center;gap:10px;}
+.timer-unit{text-align:center;}
+.timer-num{width:54px;height:54px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;color:var(--orange);}
+.timer-caption{font-size:10px;color:var(--text-muted);margin-top:4px;text-align:center;}
+.timer-sep{font-size:24px;color:var(--orange);font-weight:700;margin-top:-10px;}
+
+/* ── FEATURES ── */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-top:1px solid var(--border);}
+.feature-item{background:var(--bg2);padding:28px 32px;display:flex;align-items:flex-start;gap:18px;}
+.feature-icon{font-size:28px;flex-shrink:0;margin-top:2px;}
+.feature-title{font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;letter-spacing:.06em;margin-bottom:6px;}
+.feature-text{font-size:13px;color:var(--text-muted);line-height:1.6;}
+
+/* ── PROMO BANNER ── */
+.promo-banner{background:var(--bg3);padding:28px 40px;text-align:center;border-top:1px solid var(--border);}
+.promo-banner h2{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;letter-spacing:.05em;margin-bottom:24px;}
+.promo-models{display:flex;justify-content:center;gap:60px;}
+.promo-model{text-align:center;cursor:pointer;}
+.promo-model img{height:90px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5));transition:transform .3s;}
+.promo-model:hover img{transform:scale(1.06);}
+.promo-model-name{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--text-muted);margin-top:8px;}
+
+/* ── CAR SECTION ── */
+.car-section{padding:70px 60px;border-top:1px solid var(--border);display:flex;align-items:center;gap:60px;}
+.car-section.reverse{flex-direction:row-reverse;}
+.car-info{flex:1;max-width:420px;}
+.car-only{font-family:'Oswald',sans-serif;font-size:13px;color:var(--orange);letter-spacing:.1em;margin-bottom:6px;}
+.car-name{font-family:'Oswald',sans-serif;font-size:54px;font-weight:700;letter-spacing:.04em;line-height:1;margin-bottom:10px;}
+.car-benefit{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;letter-spacing:.03em;margin-bottom:14px;}
+.car-benefit span{color:var(--orange);}
+.alert-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,134,10,.12);border:1px solid rgba(245,134,10,.4);color:var(--orange);font-size:12px;font-weight:600;padding:5px 12px;border-radius:3px;margin-bottom:28px;}
+.car-buttons{display:flex;flex-direction:column;gap:10px;max-width:340px;margin-bottom:28px;}
+.car-badges{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.car-badge-item{background:var(--bg3);border:1px solid var(--border);border-radius:4px;padding:10px 14px;font-size:12px;display:flex;align-items:center;gap:8px;color:var(--text-muted);}
+.car-badge-item .ico{color:var(--orange);font-size:15px;}
+.car-visual{flex:1;position:relative;}
+.car-img-main{width:100%;max-width:600px;height:320px;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6));display:block;margin:0 auto;}
+.colors-strip{display:flex;flex-direction:column;gap:10px;position:absolute;right:-10px;top:50%;transform:translateY(-50%);}
+.color-dot{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;transition:border-color .2s;}
+.color-dot.active{border-color:var(--orange);}
+.sticker{position:absolute;top:10px;right:60px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;padding:10px 14px;border-radius:4px;text-align:center;line-height:1.4;transform:rotate(3deg);}
+.gallery-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:24px;}
+.gallery-row img{width:100%;height:100px;object-fit:cover;border-radius:6px;cursor:pointer;transition:opacity .2s;}
+.gallery-row img:hover{opacity:.8;}
+
+/* ── CATALOG ── */
+.catalog-section{padding:60px 60px;border-top:1px solid var(--border);}
+.section-title{font-family:'Oswald',sans-serif;font-size:36px;font-weight:700;letter-spacing:.06em;text-align:center;margin-bottom:36px;}
+.catalog-filters{display:flex;gap:16px;margin-bottom:30px;}
+.filter-select{flex:1;background:var(--bg3);border:1px solid var(--border);color:#fff;padding:12px 16px;font-family:'Inter',sans-serif;font-size:14px;border-radius:4px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt5MmGKD9A2k_8jnD-ci2wmebgBYcGQ3QSdA&s' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;cursor:pointer;}
+.catalog-list{display:flex;flex-direction:column;gap:12px;}
+.catalog-item{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:24px 28px;display:flex;align-items:center;gap:28px;transition:border-color .2s;}
+.catalog-item:hover{border-color:rgba(245,134,10,.4);}
+.catalog-car-img{width:160px;height:90px;object-fit:contain;flex-shrink:0;filter:drop-shadow(0 4px 16px rgba(0,0,0,.4));}
+.catalog-info{flex:1;}
+.catalog-model{font-family:'Oswald',sans-serif;font-size:20px;font-weight:700;letter-spacing:.04em;margin-bottom:4px;}
+.catalog-spec{font-size:13px;color:var(--text-muted);margin-bottom:12px;}
+.catalog-price-old{font-size:14px;color:var(--text-muted);text-decoration:line-through;margin-bottom:2px;}
+.catalog-tags{display:flex;gap:14px;flex-wrap:wrap;}
+.catalog-tag{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:5px;}
+.catalog-tag .ico{color:var(--orange);}
+.catalog-actions{display:flex;flex-direction:column;gap:8px;flex-shrink:0;width:180px;}
+
+/* ── LOAD MORE ── */
+.load-more-row{text-align:center;padding:24px;}
+
+/* ── TRADE-IN ── */
+.tradein{border-top:1px solid var(--border);padding:60px;display:flex;align-items:center;gap:60px;}
+.tradein-img{width:420px;height:280px;object-fit:cover;border-radius:8px;flex-shrink:0;}
+.tradein-content h2{font-family:'Oswald',sans-serif;font-size:36px;font-weight:700;letter-spacing:.05em;line-height:1.2;margin-bottom:24px;}
+
+/* ── CREDIT ── */
+.credit-section{position:relative;min-height:360px;overflow:hidden;display:flex;align-items:center;}
+.credit-bg{position:absolute;inset:0;background:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt5MmGKD9A2k_8jnD-ci2wmebgBYcGQ3QSdA&s') center/cover no-repeat;filter:brightness(0.25);}
+.credit-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.3) 100%);}
+.credit-content{position:relative;z-index:2;padding:60px 80px;}
+.credit-content h2{font-family:'Oswald',sans-serif;font-size:40px;font-weight:700;letter-spacing:.05em;margin-bottom:6px;}
+.credit-content p{font-size:15px;color:var(--text-muted);margin-bottom:28px;}
+.credit-form{display:flex;gap:12px;align-items:center;}
+.credit-input{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;padding:14px 18px;font-size:14px;border-radius:4px;width:240px;font-family:'Inter',sans-serif;}
+.credit-input::placeholder{color:rgba(255,255,255,.4);}
+.credit-check{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-muted);margin-top:10px;}
+.credit-check input{accent-color:var(--orange);}
+
+/* ── CORPORATE ── */
+.corporate{border-top:1px solid var(--border);padding:40px 60px;display:flex;align-items:center;justify-content:space-between;background:var(--bg2);}
+.corp-left h3{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;letter-spacing:.05em;margin-bottom:14px;}
+.corp-person{display:flex;align-items:center;gap:16px;}
+.corp-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--orange);}
+.corp-name{font-weight:600;font-size:16px;}
+.corp-role{font-size:13px;color:var(--text-muted);line-height:1.5;}
+
+/* ── MAP SECTION ── */
+.map-section{border-top:1px solid var(--border);}
+.map-placeholder{width:100%;height:320px;background:var(--bg3);position:relative;overflow:hidden;}
+.map-placeholder img{width:100%;height:100%;object-fit:cover;opacity:.5;}
+.map-pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--orange);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 0 12px rgba(245,134,10,.2);}
+.map-info-bar{background:var(--bg2);padding:24px 40px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:20px;align-items:center;border-top:1px solid var(--border);}
+.map-info-label{font-size:11px;color:var(--text-muted);margin-bottom:4px;letter-spacing:.04em;}
+.map-info-val{font-size:15px;font-weight:500;}
+
+/* ── DISCLAIMER ── */
+.disclaimer{border-top:1px solid var(--border);padding:30px 60px;}
+.disclaimer-toggle{background:none;border:none;color:var(--text-muted);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px;}
+.disclaimer-toggle:hover{color:#fff;}
+.disclaimer-text{font-size:12px;color:var(--text-muted);line-height:1.7;margin-top:16px;display:none;}
+.disclaimer-text.open{display:block;}
+
+/* ── FOOTER ── */
+footer{background:#111;border-top:1px solid var(--border);padding:24px 60px;display:flex;flex-direction:column;gap:16px;}
+.footer-top-row{display:flex;align-items:center;justify-content:space-between;}
+.footer-brand{font-family:'Oswald',sans-serif;font-size:16px;font-weight:700;}
+.footer-brand span{color:var(--text-muted);font-weight:400;font-size:13px;margin-left:8px;}
+.footer-links{display:flex;gap:24px;}
+.footer-links a{font-size:13px;color:var(--text-muted);text-decoration:none;transition:color .2s;}
+.footer-links a:hover{color:#fff;}
+.footer-phone{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;}
+.footer-actions{display:flex;gap:20px;}
+.footer-actions a{font-size:13px;color:var(--text-muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .2s;}
+.footer-actions a:hover{color:var(--orange);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:16px;display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.3);}
+
+@media(max-width:900px){
+  header{padding:0 16px;}.topbar{display:none;}
+  .hero-content{padding:0 24px;}.hero-title{font-size:44px;}
+  .features{grid-template-columns:1fr;}
+  .car-section{flex-direction:column;padding:40px 20px;}
+  .car-section.reverse{flex-direction:column;}
+  .catalog-section,.tradein,.corporate{padding:40px 20px;}
+  .map-info-bar{grid-template-columns:1fr 1fr;gap:16px;}
+  footer{padding:20px 16px;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-addr">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    Ярославское шоссе, владение 2 В, строение 3 (МКАД, 95 км)
+  </div>
+  <div class="topbar-right">
+    <a href="#service">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 4.93 19.07"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+      Записаться на сервис
+    </a>
+    <a href="#testdrive">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Тест-драйв
+    </a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <div class="logo-box"><span class="logo-t">T</span></div>
+    <span class="brand-name">АВТОРУСЬ TANK</span>
+    <div class="brand-divider"></div>
+    <span class="brand-sub">Официальный дилер</span>
+  </div>
+  <div style="text-align:center;">
+    <div class="header-phone">+7 (999) 999-99-99</div>
+    <div><span class="online-dot"></span><span class="online-text">Мы на связи</span></div>
+  </div>
+  <a href="tel:+79999999999" class="btn-orange">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.85 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Заказать звонок
+  </a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <!-- Real Tank 500 side view from Unsplash-style auto photo -->
+  <img class="hero-cars"
+    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt5MmGKD9A2k_8jnD-ci2wmebgBYcGQ3QSdA&s"
+    alt="Tank 500 SUV"
+    style="object-position:center center;"
+  />
+  <div class="hero-content">
+    <p class="hero-sub">Улучшим любые условия</p>
+    <div class="hero-title">TANK 500</div>
+    <p class="hero-remain">Осталось всего <span>5 автомобилей!</span></p>
+    <a href="#catalog" class="btn-orange" style="width:fit-content;font-size:14px;padding:14px 28px;">
+      Получить предложение
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- TIMER BAR -->
+<div class="timer-bar">
+  <div class="timer-label">СРОК ДЕЙСТВИЯ<br>СПЕЦПРЕДЛОЖЕНИЯ:</div>
+  <div class="timer-units">
+    <div class="timer-unit"><div class="timer-num" id="td">03</div><div class="timer-caption">дня</div></div>
+    <div class="timer-sep">:</div>
+    <div class="timer-unit"><div class="timer-num" id="th">06</div><div class="timer-caption">часов</div></div>
+    <div class="timer-sep">:</div>
+    <div class="timer-unit"><div class="timer-num" id="tm">14</div><div class="timer-caption">минут</div></div>
+    <div class="timer-sep">:</div>
+    <div class="timer-unit"><div class="timer-num" id="ts">55</div><div class="timer-caption">секунд</div></div>
+  </div>
+  <a href="#catalog" class="btn-orange" style="font-size:13px;">
+    Узнать цену с выгодами
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+  </a>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="feature-item">
+    <span class="feature-icon">🏅</span>
+    <div>
+      <div class="feature-title">ОФИЦИАЛЬНЫЙ ДИЛЕР</div>
+      <div class="feature-text">Гарантируем высокое качество обслуживания.</div>
+    </div>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">⚡</span>
+    <div>
+      <div class="feature-title">ПОКУПКА АВТО ЗА 1 ДЕНЬ</div>
+      <div class="feature-text">Удобный процесс покупки, включая оформление всех документов.</div>
+    </div>
+  </div>
+  <div class="feature-item">
+    <span class="feature-icon">📋</span>
+    <div>
+      <div class="feature-title">ВСЕ КОМПЛЕКТАЦИИ В НАЛИЧИИ</div>
+      <div class="feature-text">Широкий выбор комплектаций, с полным пакетом документов.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner">
+  <h2>ЗАБРОНИРУЙТЕ АВТОМОБИЛЬ СЕГОДНЯ И ПОЛУЧИТЕ<br>ДОПОЛНИТЕЛЬНУЮ ВЫГОДУ 100 000 ₽</h2>
+  <div class="promo-models">
+    <div class="promo-model" onclick="document.querySelector('#tank300').scrollIntoView({behavior:'smooth'})">
+      <img src="https://s.auto.drom.ru/i24311/c/photos/fullsize/tank/300/tank_300_1301559.jpg" alt="TANK 300"/>
+      <div class="promo-model-name">TANK 300</div>
+    </div>
+    <div class="promo-model" onclick="document.querySelector('#tank500').scrollIntoView({behavior:'smooth'})">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpRliAxd-Z8gqwEyrz925m4eaL1QIJrp9hYg&s" alt="TANK 500"/>
+      <div class="promo-model-name">TANK 500</div>
+    </div>
+  </div>
+</div>
+
+<!-- TANK 300 -->
+<section class="car-section" id="tank300">
+  <div class="car-info">
+    <div class="car-only">Только в АВТОРУСЬ!</div>
+    <div class="car-name">TANK 300</div>
+    <div class="car-benefit">ВЫГОДА ПО TRADE-IN<br>ДО <span>450 000 ₽</span></div>
+    <div class="alert-badge">⚠ Ограниченное предложение! ⚠</div>
+    <div class="car-buttons">
+      <a href="#" class="btn-orange" style="justify-content:space-between;">
+        Узнать стоимость по акции
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+      </a>
+      <a href="#testdrive" class="btn-outline" style="justify-content:space-between;">
+        Тест-драйв
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+      </a>
+      <a href="#credit" class="btn-outline" style="justify-content:space-between;">
+        Рассчитать кредит
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+      </a>
+    </div>
+    <div class="car-badges">
+      <div class="car-badge-item"><span class="ico">📋</span>Автомобили в наличии с ПТС</div>
+      <div class="car-badge-item"><span class="ico">🛡</span>Сервисная поддержка до 5 лет / 150 000 км</div>
+      <div class="car-badge-item"><span class="ico">🏷</span>Улучшим любое предложение</div>
+      <div class="car-badge-item"><span class="ico">💳</span>Кредит 0,01%</div>
+    </div>
+  </div>
+  <div class="car-visual">
+    <div class="sticker">Осталось<br>5 автомобилей<br>по спец цене</div>
+    <img class="car-img-main"
+      src="https://tank.ru/uploads/blocks/8fa05a05a72c455597452896cb5125b8.jpg"
+      alt="Tank 300 red"
+    />
+    <div class="colors-strip">
+      <div class="color-dot active" style="background:#c0392b;"></div>
+      <div class="color-dot" style="background:#e74c3c;"></div>
+      <div class="color-dot" style="background:#bdc3c7;"></div>
+      <div class="color-dot" style="background:#2c3e50;"></div>
+      <div class="color-dot" style="background:#ecf0f1;"></div>
+    </div>
+    <div class="gallery-row">
+      <img src="https://tank.ru/uploads/blocks/8fa05a05a72c455597452896cb5125b8.jpg" alt="Tank 300 front"/>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLhSJJwd6VBQ_d493yIq5s0sJHOyVi9GyozA&s" alt="Tank 300 rear"/>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqovSTPiTIAOXDq2maGQHZLvm2YGVXxm_yXg&s" alt="Tank 300 side"/>
+      <img src="https://media.ixbt.site/fit-in/3000x/https://www.ixbt.com/img/n1/news/2024/0/1/196186e7-b872-4e1a-8464-b7a1e2e31adc_large.jpg" alt="Tank 300 interior"/>
+      <img src="https://www.major-auto.ru/images/content/oblogka_tank_300_tun_5_fotor_20260406102516.png" alt="Tank 300 dashboard"/>
+    </div>
+  </div>
+</section>
+
+<!-- TANK 500 -->
+<section class="car-section reverse" id="tank500" style="background:var(--bg2);">
+  <div class="car-info">
+    <div class="car-only">Только в АВТОРУСЬ!</div>
+    <div class="car-name">TANK 500</div>
+    <div class="car-benefit">ВЫГОДА ДО <span>700 000 ₽</span></div>
+    <div class="alert-badge">⚠ Ограниченное предложение! ⚠</div>
+    <div class="car-buttons">
+      <a href="#" class="btn-orange" style="justify-content:space-between;">
+        Узнать стоимость по акции
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+      </a>
+      <a href="#testdrive" class="btn-outline" style="justify-content:space-between;">
+        Тест-драйв
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+      </a>
+      <a href="#credit" class="btn-outline" style="justify-content:space-between;">
+        Рассчитать кредит
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+      </a>
+    </div>
+    <div class="car-badges">
+      <div class="car-badge-item"><span class="ico">📋</span>Автомобили в наличии с ПТС</div>
+      <div class="car-badge-item"><span class="ico">🛡</span>Сервисная поддержка до 5 лет / 150 000 км</div>
+      <div class="car-badge-item"><span class="ico">🏷</span>Улучшим любое предложение</div>
+      <div class="car-badge-item"><span class="ico">💳</span>Кредит 0,01%</div>
+    </div>
+  </div>
+  <div class="car-visual">
+    <div class="sticker" style="left:60px;right:auto;">Осталось<br>5 автомобилей<br>по спец цене</div>
+    <img class="car-img-main"
+      src="https://astana-motors.kz/files/pic172919542590aebd0ae601c8b1378004dacfe86966.jpg"
+      alt="Tank 500 gold"
+    />
+    <div class="colors-strip" style="left:-10px;right:auto;">
+      <div class="color-dot active" style="background:#c8a96e;"></div>
+      <div class="color-dot" style="background:#ecf0f1;"></div>
+      <div class="color-dot" style="background:#95a5a6;"></div>
+      <div class="color-dot" style="background:#2c3e50;"></div>
+    </div>
+    <div class="gallery-row">
+      <img src="https://keyauto.ru/uploads/models/37eadd3f77b2dd3977079557b078ad2a.jpg" alt="Tank 500 front"/>
+      <img src="https://ironhorse.ru/wp-content/uploads/2022/06/tank-500-front-sport.webp" alt="Tank 500 rear"/>
+      <img src="https://keyauto.ru/uploads/models/8faab1f8c96322efb844eed29791ecad.jpg" alt="Tank 500 city"/>
+      <img src="https://arctictrucks.ru/upload/resize_cache/iblock/c06/1080_1080_1/0dqerkwooiucuj73l84021jn8y5gyiwz.jpg" alt="Tank 500 interior"/>
+      <img src="https://www.kibercar.com/upload/medialibrary/c8e/tzxvs93dsa0y42k8ams8a1gdt25btq1y/01.jpg" alt="Tank 500 dashboard"/>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog-section" id="catalog">
+  <div class="section-title">ПОДБЕРИТЕ КОМПЛЕКТАЦИЮ</div>
+  <div class="catalog-filters">
+    <select class="filter-select">
+      <option value="">Модель</option>
+      <option>TANK 300</option>
+      <option>TANK 500</option>
+    </select>
+    <select class="filter-select">
+      <option value="">Комплектация</option>
+      <option>Adventure</option>
+      <option>Premium</option>
+      <option>Luxury</option>
+    </select>
+    <select class="filter-select">
+      <option value="">Двигатель</option>
+      <option>2.0T 4WD</option>
+      <option>3.0T 4WD</option>
+    </select>
+  </div>
+  <div class="catalog-list">
+    <!-- Item 1 -->
+    <div class="catalog-item">
+      <img class="catalog-car-img" src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=300&q=80&auto=format&fit=contain" alt="Tank 300"/>
+      <div class="catalog-info">
+        <div class="catalog-model">TANK 300</div>
+        <div class="catalog-spec">2.0 л. Бензин, Полный, Автоматическая</div>
+        <div class="catalog-price-old">3 649 000 ₽</div>
+        <div class="catalog-tags">
+          <span class="catalog-tag"><span class="ico">🏷</span>Выгода по Trade-in до 450 000 ₽</span>
+          <span class="catalog-tag"><span class="ico">🎁</span>Керамическое покрытие в подарок!</span>
+        </div>
+      </div>
+      <div class="catalog-actions">
+        <a href="#" class="btn-orange" style="font-size:13px;justify-content:space-between;">
+          Получить предложение
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+        </a>
+        <a href="#testdrive" class="btn-outline" style="font-size:13px;justify-content:space-between;">
+          Тест-драйв
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Item 2 -->
+    <div class="catalog-item">
+      <img class="catalog-car-img" src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=300&q=80&auto=format&fit=contain" alt="Tank 300"/>
+      <div class="catalog-info">
+        <div class="catalog-model">TANK 300</div>
+        <div class="catalog-spec">2.0 л. Бензин, Полный, Автоматическая — Premium</div>
+        <div class="catalog-price-old">3 849 000 ₽</div>
+        <div class="catalog-tags">
+          <span class="catalog-tag"><span class="ico">🏷</span>Выгода по Trade-in до 450 000 ₽</span>
+          <span class="catalog-tag"><span class="ico">🎁</span>Керамическое покрытие в подарок!</span>
+        </div>
+      </div>
+      <div class="catalog-actions">
+        <a href="#" class="btn-orange" style="font-size:13px;justify-content:space-between;">
+          Получить предложение
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+        </a>
+        <a href="#testdrive" class="btn-outline" style="font-size:13px;justify-content:space-between;">
+          Тест-драйв
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+        </a>
+      </div>
+    </div>
+    <!-- Item 3 -->
+    <div class="catalog-item">
+      <img class="catalog-car-img" src="https://www.kibercar.com/upload/medialibrary/c8e/tzxvs93dsa0y42k8ams8a1gdt25btq1y/01.jpg" alt="Tank 500"/>
+      <div class="catalog-info">
+        <div class="catalog-model">TANK 500</div>
+        <div class="catalog-spec">3.0 л. Бензин, Полный, Автоматическая — Adventure</div>
+        <div class="catalog-price-old">5 349 000 ₽</div>
+        <div class="catalog-tags">
+          <span class="catalog-tag"><span class="ico">🏷</span>Выгода до 700 000 ₽</span>
+          <span class="catalog-tag"><span class="ico">🎁</span>Мультимедиа система в подарок!</span>
+        </div>
+      </div>
+      <div class="catalog-actions">
+        <a href="#" class="btn-orange" style="font-size:13px;justify-content:space-between;">
+          Получить предложение
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+        </a>
+        <a href="#testdrive" class="btn-outline" style="font-size:13px;justify-content:space-between;">
+          Тест-драйв
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="load-more-row">
+    <button class="btn-outline" style="padding:12px 36px;">Загрузить ещё</button>
+  </div>
+</section>
+
+<!-- TRADE-IN -->
+<section class="tradein" id="tradein">
+  <img class="tradein-img"
+    src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=800&q=85&auto=format&fit=crop"
+    alt="Trade-in автомобиль в салоне"
+  />
+  <div class="tradein-content">
+    <h2>ОБМЕН ПО TRADE-IN<br>НА ВЫГОДНЫХ УСЛОВИЯХ</h2>
+    <a href="#" class="btn-orange" style="width:fit-content;">
+      Отправить заявку
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- CREDIT -->
+<section class="credit-section" id="credit">
+  <div class="credit-bg"></div>
+  <div class="credit-overlay"></div>
+  <div class="credit-content">
+    <h2>ОСТАВЬТЕ ЗАЯВКУ<br>НА КРЕДИТ</h2>
+    <p>и получите одобрение за 1 день!</p>
+    <div style="margin-bottom:6px;font-size:12px;color:var(--text-muted);">Телефон</div>
+    <div class="credit-form">
+      <input class="credit-input" type="tel" placeholder="+7 (___) __-__-__"/>
+      <a href="#" class="btn-orange" style="padding:14px 24px;">
+        Отправить заявку
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+      </a>
+    </div>
+    <label class="credit-check">
+      <input type="checkbox" checked/>
+      Согласен на обработку персональных данных
+    </label>
+  </div>
+</section>
+
+<!-- CORPORATE -->
+<section class="corporate">
+  <div class="corp-left">
+    <h3>ИНДИВИДУАЛЬНОЕ ПРЕДЛОЖЕНИЕ<br>ДЛЯ КОРПОРАТИВНЫХ КЛИЕНТОВ</h3>
+    <a href="#" class="btn-orange" style="width:fit-content;font-size:13px;">
+      Отправить заявку
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+    </a>
+  </div>
+  <div class="corp-person">
+    <img class="corp-avatar"
+      src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&q=80&auto=format&fit=crop&crop=face"
+      alt="Татьяна Санникова"
+    />
+    <div>
+      <div class="corp-name">ТАТЬЯНА САННИКОВА</div>
+      <div class="corp-role">Отдел корпоративных<br>продаж АВТОРУСЬ</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <div class="map-placeholder">
+    <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=1600&q=75&auto=format&fit=crop" alt="Карта"/>
+    <div class="map-pin">📍</div>
+  </div>
+  <div class="map-info-bar">
+    <div>
+      <div class="map-info-label">АДРЕС</div>
+      <div class="map-info-val">Ярославское шоссе, владение 2 В,<br>строение 3 (МКАД, 95 км)</div>
+    </div>
+    <div>
+      <div class="map-info-label">ТЕЛЕФОН</div>
+      <div class="map-info-val">+7 (999) 999-99-99</div>
+      <div><span class="online-dot"></span><span class="online-text" style="font-size:12px;">Мы на связи</span></div>
+    </div>
+    <div>
+      <div class="map-info-label">РЕЖИМ РАБОТЫ</div>
+      <div class="map-info-val">Ежедневно<br>с 09:00 до 21:00</div>
+    </div>
+    <a href="tel:+79999999999" class="btn-orange" style="font-size:13px;">
+      Заказать звонок
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <button class="disclaimer-toggle" onclick="this.nextElementSibling.classList.toggle('open')">
+    Дисклеймер
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+  <div class="disclaimer-text">
+    TANK 300 за 3 799 000 руб с учётом поддержек. Цена на модель TANK (ТЭНК) 300 в комплектации Adventure (Эдвенчер) с двигателем 2,0T 4WD, 2023 года производства, цвет автомобиля: белый, с учётом выгоды по трейд-ин 300 000 рублей. В трейд-ин принимаются автомобили с пробегом со сроком владения и регистрации (постановки на учёт) в органах ГИБДД не менее 6 месяцев до сдачи автомобиля в трейд-ин. Предложение ограничено, не является офертой и действует с 01.04.2024г.<br><br>
+    TANK 500 за 5 349 000 руб с учётом поддержек. Предложение ограничено, не является офертой и действует с 01.04.2024г.
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top-row">
+    <div>
+      <div class="footer-brand">АВТОРУСЬ TANK Лосиный Остров <span>Официальный дилер</span></div>
+      <div style="margin-top:8px;font-size:13px;color:var(--text-muted);display:flex;align-items:center;gap:6px;">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Ярославское шоссе, владение 2 В, строение 3 (МКАД, 95 км)
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <div class="footer-phone">+7 (999) 999-99-99</div>
+      <div style="margin-top:4px;"><span class="online-dot"></span><span class="online-text">Мы на связи</span></div>
+    </div>
+    <a href="tel:+79999999999" class="btn-orange" style="font-size:13px;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.85 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      Заказать звонок
+    </a>
+  </div>
+  <div class="footer-actions" style="margin-top:4px;">
+    <a href="#service">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 4.93 19.07"/></svg>
+      Записаться на сервис
+    </a>
+    <a href="#testdrive">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Тест-драйв
+    </a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024, АВТОРУСЬ ТАНК</span>
+    <span>ООО А АВТОРУСЬ МЫТИЩИ | ОГРН – 1147746695161, ИНН – 7728881903</span>
+    <div class="footer-links">
+      <a href="#">Правовая информация</a>
+      <a href="#">Условия акции</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Timer countdown
+let deadline = new Date();
+deadline.setDate(deadline.getDate() + 3);
+deadline.setHours(deadline.getHours() + 6);
+deadline.setMinutes(deadline.getMinutes() + 14);
+deadline.setSeconds(deadline.getSeconds() + 55);
+
+function updateTimer(){
+  let now = new Date();
+  let diff = Math.max(0, deadline - now);
+  let d = Math.floor(diff / 86400000);
+  let h = Math.floor((diff % 86400000) / 3600000);
+  let m = Math.floor((diff % 3600000) / 60000);
+  let s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('td').textContent = String(d).padStart(2,'0');
+  document.getElementById('th').textContent = String(h).padStart(2,'0');
+  document.getElementById('tm').textContent = String(m).padStart(2,'0');
+  document.getElementById('ts').textContent = String(s).padStart(2,'0');
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+</script>
+</body>
+</html>
